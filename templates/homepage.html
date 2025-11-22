@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FruitBasket - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1 onclick="window.location.href='/'" style="cursor: pointer;">🍏 FruitBasket</h1>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('aboutus') }}">About us</a></li>
+            <li><a href="{{ url_for('fruits') }}">Fruits</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            {% if session.get('user_id') %}
+                {% if session.get('role') == 'admin' %}
+                    <li><a href="{{ url_for('admin_orders') }}">Manage Orders</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('orders') }}">My Orders</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+            {% endif %}
+            <li class="cart-link"><a href="{{ url_for('cart') }}">Cart <span class="cart-badge">0</span></a></li>
+        </ul>
+    </div>
+
+    <div class="hero">
+        <h1>Welcome to FruitBasket!</h1> 
+        <p>Your one-stop solution for fresh, organic, and healthy fruits delivered to your doorstep.</p>
+        <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+            <a href="{{ url_for('shop') }}" class="btn">Explore Now</a>
+            <a href="{{ url_for('aboutus') }}" class="btn btn-secondary">Learn More</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Why Choose FruitBasket? 🌟</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 30px;">
+            <div style="padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <h3 style="font-size: 2rem; margin-bottom: 10px;">🍎</h3>
+                <h3>Fresh Daily</h3>
+                <p>We source the freshest fruits directly from local farms every day.</p>
+            </div>
+            <div style="padding: 20px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <h3 style="font-size: 2rem; margin-bottom: 10px;">🚚</h3>
+                <h3>Fast Delivery</h3>
+                <p>Get your fruits delivered to your door within 24 hours.</p>
+            </div>
+            <div style="padding: 20px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border-radius: 15px; text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <h3 style="font-size: 2rem; margin-bottom: 10px;">🌱</h3>
+                <h3>Organic & Healthy</h3>
+                <p>100% organic fruits with no pesticides or chemicals.</p>
+            </div>
+        </div>
+    </div> <div style="flex: 1;"></div>
+
+    <div class="footer">
+        <p>© 2025 FruitBasket | Designed with ❤️</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+</body>
+</html>

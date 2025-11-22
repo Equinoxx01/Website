@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - FruitBasket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1 onclick="window.location.href='/'" style="cursor: pointer;">🍏 FruitBasket</h1>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('shop') }}">Shop</a></li>
+            <li><a href="{{ url_for('orders') }}">My Orders</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="section" style="margin-top: 120px;">
+        <h2>My Orders 📦</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" style="padding: 12px; margin-bottom: 20px; border-radius: 8px; background: {% if category == 'error' %}#f8d7da{% else %}#d4edda{% endif %}; color: {% if category == 'error' %}#721c24{% else %}#155724{% endif %};">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if orders %}
+            {% for order in orders %}
+                <div class="cart-item" style="margin-bottom: 20px; padding: 20px;">
+                    <div class="item-info">
+                        <div class="item-name" style="font-size: 1.3rem; margin-bottom: 10px;">
+                            Order #{{ order.id }}
+                            <span style="padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; margin-left: 10px; 
+                                background: {% if order.status == 'delivered' %}#d4edda{% elif order.status == 'cancelled' %}#f8d7da{% elif order.status == 'dispatched' %}#fff3cd{% else %}#d1ecf1{% endif %};
+                                color: {% if order.status == 'delivered' %}#155724{% elif order.status == 'cancelled' %}#721c24{% elif order.status == 'dispatched' %}#856404{% else %}#0c5460{% endif %};">
+                                {{ order.status|upper }}
+                            </span>
+                        </div>
+                        <div class="item-qty" style="color: #666; margin-bottom: 5px;">
+                            <strong>Customer:</strong> {{ order.customer_name }} | <strong>Email:</strong> {{ order.email }}
+                        </div>
+                        <div class="item-qty" style="color: #666; margin-bottom: 5px;">
+                            <strong>Address:</strong> {{ order.address }}
+                        </div>
+                        <div class="item-qty" style="color: #666; margin-bottom: 5px;">
+                            <strong>Phone:</strong> {{ order.phone }} | <strong>Payment:</strong> {{ order.payment_method }}
+                        </div>
+                        <div class="item-qty" style="color: #666; margin-bottom: 10px;">
+                            <strong>Order Date:</strong> {{ order.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <a href="{{ url_for('order_detail', oid=order.id) }}" class="btn" style="padding: 10px 20px; margin-right: 10px;">View Details & Track</a>
+                            {% if order.status in ['placed', 'dispatched'] %}
+                                <form method="post" action="{{ url_for('cancel_order', oid=order.id) }}" style="display: inline;">
+                                    <button class="btn btn-secondary" type="submit" onclick="return confirm('Are you sure you want to cancel this order?')">Cancel Order</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="item-price" style="font-size: 1.5rem; font-weight: bold; color: #667eea;">
+                        ₱{{ '%.2f'|format(order.total) }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div style="text-align: center; padding: 40px; background: #f9f9f9; border-radius: 15px;">
+                <h3 style="color: #666; margin-bottom: 20px;">No orders yet</h3>
+                <p style="color: #999; margin-bottom: 30px;">Start shopping to place your first order!</p>
+                <a href="{{ url_for('shop') }}" class="btn">Go Shopping</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="flex: 1;"></div>
+
+    <div class="footer">
+        <p>© 2025 FruitBasket | Designed with ❤️</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+</body>
+</html>
+

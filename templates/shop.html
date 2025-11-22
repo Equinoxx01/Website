@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FruitShop - Fresh Fruits for Sale</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h1 onclick="window.location.href='/'">🍏 FruitBasket</h1>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('aboutus') }}">About us</a></li>
+            <li><a href="{{ url_for('shop') }}">Shop</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            {% if session.get('user_id') %}
+                {% if session.get('role') == 'admin' %}
+                    <li><a href="{{ url_for('admin_orders') }}">Manage Orders</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('orders') }}">My Orders</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+            {% endif %}
+            <li class="cart-link"><a href="{{ url_for('cart') }}">Cart <span class="cart-badge">0</span></a></li>   
+        </ul>
+    </div>
+
+    <div class="hero">
+        <h1>Fresh Fruits Delivered! 🍎🍍</h1>
+        <p>Explore our wide variety of fresh, organic, and healthy fruits. Order now!</p>
+    </div>
+
+    <div id="fruits" class="fruit-container">
+        <div class="fruit-card">
+            <img src="{{ url_for('static', filename='apples.jpg') }}" alt="Apple" />
+            <h3>🍎 Fresh Apples</h3>
+            <p>Delicious and crunchy apples perfect for snacking or making apple pies!</p>
+            <div class="price">₱150.00 per kg</div>
+            <div class="quantity-input">
+                <button onclick="decreaseQuantity('apples')">-</button>
+                <input type="number" id="apples-qty" value="1" min="1" readonly>
+                <button onclick="increaseQuantity('apples')">+</button>
+            </div>
+            <button class="btn" onclick="addToCart('apples')">Add to Cart</button>
+        </div>
+        
+        <div class="fruit-card">
+            <img src="{{ url_for('static', filename='oranges.jpg') }}" alt="Orange" />
+            <h3>🍊 Juicy Oranges</h3>
+            <p>Sweet, juicy oranges, full of Vitamin C to boost your immune system!</p>
+            <div class="price">₱150.00 per kg</div>
+            <div class="quantity-input">
+                <button onclick="decreaseQuantity('oranges')">-</button>
+                <input type="number" id="oranges-qty" value="1" min="1" readonly>
+                <button onclick="increaseQuantity('oranges')">+</button>
+            </div>
+            <button class="btn" onclick="addToCart('oranges')">Add to Cart</button>
+        </div>
+        
+        <div class="fruit-card">
+            <img src="{{ url_for('static', filename='bananas.jpg') }}" alt="Banana" />
+            <h3>🍌 Ripe Bananas</h3>
+            <p>Bananas full of potassium and perfect for a quick energy boost.</p>
+            <div class="price">₱250.00 per kg</div>
+            <div class="quantity-input">
+                <button onclick="decreaseQuantity('bananas')">-</button>
+                <input type="number" id="bananas-qty" value="1" min="1" readonly>
+                <button onclick="increaseQuantity('bananas')">+</button>
+            </div>
+            <button class="btn" onclick="addToCart('bananas')">Add to Cart</button>
+        </div>
+        
+        <div class="fruit-card">
+            <img src="{{ url_for('static', filename='strawberries.jpg') }}" alt="Strawberry" />
+            <h3>🍓 Fresh Strawberries</h3>
+            <p>Sweet and succulent strawberries, perfect for smoothies or desserts!</p>
+            <div class="price">₱350.00 per basket</div>
+            <div class="quantity-input">
+                <button onclick="decreaseQuantity('strawberries')">-</button>
+                <input type="number" id="strawberries-qty" value="1" min="1" readonly>
+                <button onclick="increaseQuantity('strawberries')">+</button>
+            </div>
+            <button class="btn" onclick="addToCart('strawberries')">Add to Cart</button>
+        </div>
+        
+        <div class="fruit-card">
+            <img src="{{ url_for('static', filename='pineapples.jpg') }}" alt="Pineapple" />
+            <h3>🍍 Tropical Pineapples</h3>
+            <p>Fresh, sweet pineapples that bring the tropical vibes right to your home.</p>
+            <div class="price">₱150.00 each</div>
+            <div class="quantity-input">
+                <button onclick="decreaseQuantity('pineapples')">-</button>
+                <input type="number" id="pineapples-qty" value="1" min="1" readonly>
+                <button onclick="increaseQuantity('pineapples')">+</button>
+            </div>
+            <button class="btn" onclick="addToCart('pineapples')">Add to Cart</button>
+        </div>
+    </div>
+
+    <div style="flex: 1;"></div>
+
+    <div class="footer">
+        <p>© 2025 FruitBasketShop | Fresh Fruits Delivered With Love ❤️</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+    <script>
+        // Fruit data
+        const fruits = {
+            'apples': { name: '🍎 Fresh Apples', price: 150, image: 'apples.jpg' },
+            'oranges': { name: '🍊 Juicy Oranges', price: 150, image: 'oranges.jpg' },
+            'bananas': { name: '🍌 Ripe Bananas', price: 250, image: 'bananas.jpg' },
+            'strawberries': { name: '🍓 Fresh Strawberries', price: 350, image: 'strawberries.jpg' },
+            'pineapples': { name: '🍍 Tropical Pineapples', price: 150, image: 'pineapples.jpg' }
+        };
+
+        function increaseQuantity(fruitId) {
+            const input = document.getElementById(fruitId + '-qty');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQuantity(fruitId) {
+            const input = document.getElementById(fruitId + '-qty');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function addToCart(fruitId) {
+            const fruit = fruits[fruitId];
+            const quantity = parseInt(document.getElementById(fruitId + '-qty').value);
+            cart.addItem(fruit.name, fruit.price, fruit.image, quantity);
+            // Reset quantity to 1 after adding
+            document.getElementById(fruitId + '-qty').value = 1;
+        }
+    </script>
+</body>
+</html>

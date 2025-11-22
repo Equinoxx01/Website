@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FruitBasket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h1 onclick="window.location.href='/'" style="cursor: pointer;">🍏 FruitBasket</h1>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('aboutus') }}">About us</a></li>
+            <li><a href="{{ url_for('fruits') }}">Fruits</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li class="cart-link"><a href="{{ url_for('cart') }}">Cart <span class="cart-badge">0</span></a></li>
+        </ul>
+    </div>
+
+    <div class="section" style="margin-top: 120px;">
+        <h2>About FruitBasket 🧺🍉</h2>
+        <p>FruitBasket is a comprehensive platform that helps you manage your fruits efficiently. Whether you're a fruit seller, a nutritionist, or just a fruit lover, our system helps you track, organize, and enjoy fresh fruits like never before.</p>
+        
+        <div style="margin-top: 40px;">
+            <h3 style="color: #667eea; font-size: 1.8rem; margin-bottom: 20px;">Our Mission 🌟</h3>
+            <p>At FruitBasket, we believe that everyone deserves access to fresh, healthy, and delicious fruits. Our mission is to make fruit shopping and management as easy and enjoyable as possible.</p>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h3 style="color: #667eea; font-size: 1.8rem; margin-bottom: 20px;">What We Offer 🎁</h3>
+            <ul style="text-align: left; font-size: 1.1rem; line-height: 2; max-width: 700px; margin: 0 auto;">
+                <li style="margin: 15px 0; padding-left: 10px;">📦 Track fruit inventory efficiently</li>
+                <li style="margin: 15px 0; padding-left: 10px;">🍌 Categorize fruits based on type and freshness</li>
+                <li style="margin: 15px 0; padding-left: 10px;">⏳ Monitor expiration dates</li>
+                <li style="margin: 15px 0; padding-left: 10px;">🥝 Discover nutritional benefits of different fruits</li>
+                <li style="margin: 15px 0; padding-left: 10px;">🛒 Easy online shopping with fast delivery</li>
+                <li style="margin: 15px 0; padding-left: 10px;">🌱 100% organic and fresh produce</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+            <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Why Choose Us? 💪</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">🏆 Quality</h4>
+                    <p>We source only the finest quality fruits from trusted local farms.</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">⚡ Speed</h4>
+                    <p>Fast and reliable delivery to your doorstep within 24 hours.</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 10px;">💚 Freshness</h4>
+                    <p>Daily fresh deliveries guaranteed to maintain peak freshness.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="flex: 1;"></div>
+
+    <div class="footer">
+        <p>© 2025 FruitBasket | Designed with ❤️</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fruits - FruitBasket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h1 onclick="window.location.href='/'" style="cursor: pointer;">🍏 FruitBasket</h1>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('aboutus') }}">About us</a></li>
+            <li><a href="{{ url_for('fruits') }}">Fruits</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li class="cart-link"><a href="{{ url_for('cart') }}">Cart <span class="cart-badge">0</span></a></li>
+        </ul>
+    </div>
+
+    <div class="section" style="margin-top: 120px;">
+        <h2>Our Fruits & Their Benefits 🍎🍊🍓</h2>
+        
+        <div class="fruit-item" style="transition: all 0.3s ease;">
+            <h3>Apple 🍏</h3>
+            <p>Apples are rich in fiber and antioxidants, promoting heart health and reducing the risk of chronic diseases. They also support weight loss and improve gut health. One apple a day keeps the doctor away!</p>
+        </div>
+
+        <div class="fruit-item" style="transition: all 0.3s ease;">
+            <h3>Banana 🍌</h3>
+            <p>Bananas are packed with potassium, which helps maintain blood pressure levels and support heart function. They are also a great source of quick energy and improve digestion. Perfect for a healthy breakfast or pre-workout snack!</p>
+        </div>
+
+        <div class="fruit-item" style="transition: all 0.3s ease;">
+            <h3>Orange 🍊</h3>
+            <p>Oranges are an excellent source of Vitamin C, boosting the immune system and promoting healthy skin. They also support heart health and prevent kidney stones. Fresh oranges are nature's immunity boosters!</p>
+        </div>
+
+        <div class="fruit-item" style="transition: all 0.3s ease;">
+            <h3>Strawberry 🍓</h3>
+            <p>Strawberries are loaded with antioxidants and Vitamin C, which help protect the body from inflammation and oxidative stress. They also support heart health and skin health. Sweet, juicy, and super healthy!</p>
+        </div>
+
+        <div class="fruit-item" style="transition: all 0.3s ease;">
+            <h3>Pineapple 🍍</h3>
+            <p>Pineapples are rich in Vitamin C and bromelain, an enzyme that aids digestion and reduces inflammation. They help improve immune function and promote skin health. Tropical flavor meets incredible health benefits!</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{{ url_for('shop') }}" class="btn">Shop Fresh Fruits Now!</a>
+        </div>
+    </div>
+
+    <div style="flex: 1;"></div>
+
+    <div class="footer">
+        <p>© 2025 FruitBasket | Designed with ❤️</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+</body>
+</html>
